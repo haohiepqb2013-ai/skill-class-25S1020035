@@ -37,7 +37,24 @@ def xem_lop():
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    if lop_cu == lop_moi:
+        return False
+
+    thong_tin_lop_cu = tim_lop(lop_cu)
+    thong_tin_lop_moi = tim_lop(lop_moi)
+
+    if thong_tin_lop_cu is None or thong_tin_lop_moi is None:
+        return False
+    if ma_sv not in thong_tin_lop_cu["ds_sv"]:
+        return False
+    if len(thong_tin_lop_moi["ds_sv"]) >= thong_tin_lop_moi["si_so"]:
+        return False
+    if ma_sv in thong_tin_lop_moi["ds_sv"]:
+        return False
+
+    thong_tin_lop_cu["ds_sv"].remove(ma_sv)
+    thong_tin_lop_moi["ds_sv"].append(ma_sv)
+    return True
 
 
 if __name__ == "__main__":
@@ -46,3 +63,5 @@ if __name__ == "__main__":
     print("ĐK L01 SV02:", dang_ky("L01", "25S1020002"))
     print("ĐK L01 đầy:", dang_ky("L01", "25S1020003"))
     print("Tổng học phí:", xem_lop())
+    print("Chuyển L01 -> L02:", chuyen_lop("25S1020001", "L01", "L02"))
+    print("Tổng học phí sau chuyển:", xem_lop())
