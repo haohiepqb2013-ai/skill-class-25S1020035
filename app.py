@@ -63,3 +63,5 @@ if __name__ == "__main__":
     print("ĐK L01 SV02:", dang_ky("L01", "25S1020002"))
     print("ĐK L01 đầy:", dang_ky("L01", "25S1020003"))
     print("Tổng học phí:", xem_lop())
+    print("Chuyển L01 -> L02:", chuyen_lop("25S1020001", "L01", "L02"))
+    print("Tổng học phí sau chuyển:", xem_lop())
