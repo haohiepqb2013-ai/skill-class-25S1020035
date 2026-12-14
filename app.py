@@ -45,3 +45,4 @@ if __name__ == "__main__":
     print("ĐK L01 SV01:", dang_ky("L01", "25S1020001"))
     print("ĐK L01 SV02:", dang_ky("L01", "25S1020002"))
     print("ĐK L01 đầy:", dang_ky("L01", "25S1020003"))
+    print("Tổng học phí:", xem_lop())
