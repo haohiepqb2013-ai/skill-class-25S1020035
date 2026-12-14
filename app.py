@@ -28,7 +28,12 @@ def dang_ky(ma_lop, ma_sv):
 
 
 def xem_lop():
-    pass
+    tong_hoc_phi = 0
+    for item in lop:
+        so_sv = len(item["ds_sv"])
+        print(f"{item['ma']} - {item['ten']}: {so_sv}/{item['si_so']}")
+        tong_hoc_phi += so_sv * HOC_PHI
+    return tong_hoc_phi
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
@@ -40,3 +45,4 @@ if __name__ == "__main__":
     print("ĐK L01 SV01:", dang_ky("L01", "25S1020001"))
     print("ĐK L01 SV02:", dang_ky("L01", "25S1020002"))
     print("ĐK L01 đầy:", dang_ky("L01", "25S1020003"))
+    print("Tổng học phí:", xem_lop())
